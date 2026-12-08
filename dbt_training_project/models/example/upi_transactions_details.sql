@@ -1,0 +1,1 @@
+select * from {{ source('dummy6', 'UPI_TRANSACTIONS') }}

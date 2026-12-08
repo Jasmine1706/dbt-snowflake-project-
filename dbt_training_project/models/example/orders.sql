@@ -1,0 +1,1 @@
+select * from {{ source('dummy4', 'orders') }}

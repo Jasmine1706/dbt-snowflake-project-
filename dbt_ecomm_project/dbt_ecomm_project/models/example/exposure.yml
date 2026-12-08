@@ -1,0 +1,25 @@
+version: 2
+
+exposures:
+
+  - name: ecommerce_executive_dashboard
+
+    label: E-Commerce Executive Dashboard
+
+    type: dashboard
+
+    maturity: high
+
+    description: >
+      Executive dashboard used to monitor customer,
+      sales and product KPIs.
+
+    depends_on:
+      - ref('customer_kpi')
+      - ref('sales_kpi')
+      - ref('product_revenue')
+      - ref('data_quality_dashboard')
+
+    owner:
+      name: Jasmine Jose
+     

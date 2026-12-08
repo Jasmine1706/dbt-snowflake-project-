@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+ - name: ecommerce_raw
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+      - name: ECOMM_CUSTOMERS
+        config:
+          loaded_at_field: cast(signup_date as timestamp)
+
+          freshness:
+            warn_after:
+              count: 365
+              period: day
+
+            error_after:
+              count: 730
+              period: day
+
+      - name: ECOMM_PRODUCTS
+
+      - name: ECOMM_ORDERS
+        config:
+          loaded_at_field: cast(order_date as timestamp)
+
+          freshness:
+           warn_after:
+            count: 90
+            period: day
+
+           error_after:
+            count: 180
+            period: day
+      - name: ECOMM_ORDER_ITEMS
+
+      - name: ECOMM_PAYMENTS
+        config:
+          loaded_at_field: cast(payment_date as timestamp)
+
+          freshness:
+           warn_after:
+            count: 90
+            period: day
+
+           error_after:
+            count: 180
+            period: day
+      
+

@@ -1,0 +1,1 @@
+select * from {{ ref('int_order_details') }} where payment_amount<sales_amount

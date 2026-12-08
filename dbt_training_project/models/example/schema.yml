@@ -2,20 +2,92 @@
 version: 2
 
 models:
-  - name: my_first_dbt_model
-    description: "A starter dbt model"
+ 
+  - name: customers_orders
+    description: Customer order summary table
     columns:
-      - name: id
-        description: "The primary key for this table"
-        data_tests:
-          - unique
+     - name: customer_id
+       data_type: integer
+       data_tests:
           - not_null
+          - unique
+       description: Unique customer identifier
+     - name: customer_name
+       data_type: varchar(100)
+     - name: total_orders
+       data_type: integer
+     - name: total_revenue
+       data_type: decimal(18,2)
+     - name: last_order_date
+       data_type: date
 
-  - name: my_second_dbt_model
-    description: "A starter dbt model"
+  - name: flight_bookings
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "qty = 1"
+          config:
+            where: "booking_status = 'Completed'"
+
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - passenger_id
+              - flight_code
+              - travel_date
+          config:
+            where: "booking_status = 'Completed'"
+
     columns:
-      - name: id
-        description: "The primary key for this table"
+      - name: booking_id
         data_tests:
-          - unique
           - not_null
+          - unique
+      - name: booking_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Completed', 'Pending', 'Cancelled']
+
+  - name: upi_transactions_details
+    columns:
+      - name: txn_id
+        data_tests:
+          - not_null
+          - unique
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('dummy6', 'WALLET_USERS')
+                field: user_id
+      - name: merchant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('dummy6', 'MERCHANTS')
+                field: merchant_id
+      - name: amount_inr
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
+  - name: promo_campaign
+    data_tests:
+      # NEW TEST 1: Ensures no two promos overlap in dates for the same SKU (Catches PRM-01 & PRM-02)
+      - dbt_utils.mutually_exclusive_ranges:
+          arguments:
+            lower_bound_column: valid_from
+            upper_bound_column: valid_to
+            partition_by: sku_id
+            gaps: allowed 
+
+  - name: orders_shipments
+    data_tests:
+      # NEW TEST 2: Shipped date must be on or after order date (Catches SHP-07)
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "shipped_date >= order_date"
+      

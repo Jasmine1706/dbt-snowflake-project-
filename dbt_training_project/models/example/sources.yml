@@ -1,0 +1,52 @@
+sources:
+ - name: dummy
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+     - name: sales_transactions
+
+ - name: dummy2
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+     - name: CUSTOMERS
+
+ - name: dummy3
+   database: TRAINING_DB
+   schema: PUBLIC
+   tables:
+     - name: CUSTOMERS
+
+ - name: dummy3
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+     - name: customers_new
+
+
+ - name: dummy4
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+     - name: orders
+
+ - name: dummy5
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+     - name: customer_source
+
+ - name: dummy6
+   database: TRAINING_DB
+   schema: RAW
+   tables:
+     - name: FLIGHT_BOOKINGS
+     - name: PASSENGERS
+     - name: UPI_TRANSACTIONS 
+     - name: WALLET_USERS
+     - name: MERCHANTS 
+     - name: PROMO_CAMPAIGNS
+     - name: ORDER_SHIPMENTS
+     - name: WAREHOUSE_STOCK
+
+ 

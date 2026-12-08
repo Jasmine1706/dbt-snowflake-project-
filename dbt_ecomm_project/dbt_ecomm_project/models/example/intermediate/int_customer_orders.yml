@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_customer_orders
+
+    columns:
+
+      - name: customer_id
+        tests:
+          - not_null
+
+     
